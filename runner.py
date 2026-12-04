@@ -2,9 +2,13 @@ import time
 import argparse
 from template import Day
 from day01.day01 import Day01
+from day02.day02 import Day02
+from day03.day03 import Day03
 
 days: dict[str, type[Day]] = {
     "01": Day01,
+    "02": Day02,
+    "03": Day03,
 }
 
 def readFile(fileName : str) -> list[str]:

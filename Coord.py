@@ -20,6 +20,15 @@ class Coord:
     def __mul__(self, scalar : int):
         return Coord(self.x * scalar, self.y * scalar)
 
+    def __hash__(self):
+        return self.x * 1000 + self.y
+
+    def __lt__(self, other):
+        if self.y == other.y:
+            return self.x < other.x
+        else:
+            return self.y < other.y
+
     def man_dist(self, other : Coord):
         return abs(self.x - other.x) + abs(self.y - other.y)
 
